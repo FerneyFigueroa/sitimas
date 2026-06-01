@@ -27,11 +27,11 @@
           <div class="image-grid">
 
             <div class="img-box big">
-              <img src="../../../assets/img/ImagenesImax/image12.webp" alt="">
+              <img src="../../../assets/img/ImagenesImax/imagentambo2.png" alt="">
             </div>
 
             <div class="img-box small">
-              <img src="../../../assets/img/ImagenesImax/image6.webp" alt="">
+              <img src="../../../assets/img/ImagenesImax/imagentambo1.png" alt="">
             </div>
 
           </div>

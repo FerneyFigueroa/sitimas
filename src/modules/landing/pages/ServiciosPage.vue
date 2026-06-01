@@ -37,7 +37,7 @@ const numero = '573104038984';
         </div>
 
         <div class="col-md-6 text-center">
-          <img src="../../../assets/img/ImagenesImax/PimesHogar.webp" class="servicio-img" />
+          <img src="../../../assets/img/ImagenesImax/hogarrural.png" class="servicio-img" />
         </div>
 
       </div>
@@ -60,7 +60,7 @@ const numero = '573104038984';
         </div>
 
         <div class="col-md-6 text-center">
-          <img src="../../../assets/img/ImagenesImax/PymerRural.webp" class="servicio-img" />
+          <img src="../../../assets/img/ImagenesImax/pymesrural1.png" class="servicio-img" />
         </div>
 
       </div>

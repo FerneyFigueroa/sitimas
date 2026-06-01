@@ -8,9 +8,17 @@ import "vue-toastification/dist/index.css"
 // Iconos
 import './assets/bootstrap-icons/bootstrap-icons.css'
 
+import AOS from 'aos'
+import 'aos/dist/aos.css'
+
 import { createApp } from 'vue'
 import App from './App.vue'
 import route from './routes'
+
+AOS.init({
+  duration: 1000,
+  once: true,
+})
 
 const app = createApp(App)
 

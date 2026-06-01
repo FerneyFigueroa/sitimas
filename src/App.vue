@@ -27,7 +27,7 @@
 <script lang="ts" setup>
 
 import { onMounted, ref } from 'vue'
-import { initTemplate } from './assets/js/main.js'
+// import { initTemplate } from './assets/js/main.js'
 
 import NavbarPage from './modules/landing/pages/NavbarPage.vue';
 import FooterPage from './modules/landing/pages/FooterPage.vue';
@@ -37,7 +37,7 @@ import FooterPage from './modules/landing/pages/FooterPage.vue';
 
 
 onMounted(() => {
-  initTemplate()
+  // initTemplate()
 })
 const numero = "573104038984"
 const mensaje = "Hola, quiero instalar internet"
