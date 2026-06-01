@@ -1,13 +1,10 @@
 <template>
-  <!-- Faq Section -->
-  <section class="rural-section  " data-aos="fade-up">
-    <div class="container ">
+  <section class="rural-section " data-aos="fade-up">
+    <div class="container p-0">
       <div class="row align-items-center g-5">
-
-        <!-- TEXTO -->
         <div class="col-lg-5">
           <h2 class="title">
-              La mejor conexión para <br>
+            La mejor conexión para <br>
             <span>El Tambo, Cauca</span>
           </h2>
 
@@ -16,80 +13,72 @@
             que necesitan estar conectados todos los días.
           </p>
 
-          <div class="d-flex gap-3 mt-4">
+          <div class="actions d-flex gap-3 mt-4">
             <a href="#planes" class="btn btn-main">Ver planes</a>
             <a href="#contacto" class="btn btn-outline">Contáctanos</a>
           </div>
         </div>
 
-        <!-- IMÁGENES -->
         <div class="col-lg-7">
           <div class="image-grid">
-
             <div class="img-box big">
-              <img src="../../../assets/img/ImagenesImax/imagentambo2.png" alt="">
+              <img src="../../../assets/img/ImagenesImax/imagentambo2.png" alt="Vista panorámica de El Tambo, Cauca">
             </div>
 
             <div class="img-box small">
-              <img src="../../../assets/img/ImagenesImax/imagentambo1.png" alt="">
+              <img src="../../../assets/img/ImagenesImax/imagentambo1.png" alt="Parque principal de El Tambo, Cauca">
             </div>
-
           </div>
         </div>
-
       </div>
     </div>
   </section>
 </template>
 
-
 <style scoped>
 .rural-section {
   background: #f8fafc;
-  padding: 0px 0 80px;
+  padding: 50px 0 80px;
 }
 
-/* TITULO */
 .title {
+  color: #111;
   font-size: 2.8rem;
   font-weight: 800;
   line-height: 1.2;
-  color: #111;
 }
 
 .title span {
   color: #2faa0a;
 }
 
-/* TEXTO */
 .subtitle {
   color: #6b7280;
-  margin-top: 15px;
   font-size: 1.05rem;
+  margin-top: 15px;
 }
 
-/* BOTONES */
 .btn-main {
   background: linear-gradient(135deg, #2faa0a, #39ff14);
-  color: white;
-  padding: 12px 24px;
-  border-radius: 30px;
-  font-weight: 600;
   border: none;
+  border-radius: 30px;
+  color: white;
+  font-weight: 600;
+  padding: 12px 24px;
   transition: 0.3s;
 }
 
 .btn-main:hover {
-  transform: translateY(-2px);
   box-shadow: 0 10px 20px rgba(47, 170, 10, 0.3);
+  transform: translateY(-2px);
 }
 
 .btn-outline {
   border: 2px solid #2faa0a;
-  color: #2faa0a;
-  padding: 12px 24px;
   border-radius: 30px;
+  color: #2faa0a;
   font-weight: 600;
+  padding: 12px 24px;
 }
 
 .btn-outline:hover {
@@ -97,68 +86,106 @@
   color: white;
 }
 
-/* GRID IMAGENES */
 .image-grid {
+  align-items: start;
   display: grid;
-  grid-template-columns: 2fr 1fr;
   gap: 20px;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 }
 
-/* IMAGENES */
 .img-box {
   border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+  min-height: 0;
   overflow: hidden;
   position: relative;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
-
 }
 
 .img-box img {
-  width: 100%;
+  display: block;
   height: 100%;
   object-fit: cover;
   object-position: center;
   transition: 0.5s;
+  width: 100%;
 }
 
 .img-box::after {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.24), transparent);
   content: "";
-  position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
+  pointer-events: none;
+  position: absolute;
 }
 
-/* EFECTO PRO */
 .img-box:hover img {
-  transform: scale(1.1);
+  transform: scale(1.08);
 }
 
-/* TAMAÑOS */
 .big {
-  height: 390px
+  height: 390px;
 }
 
 .small {
-  height: 330px
+  height: 330px;
 }
 
-/* MOBILE */
+.small img {
+  object-position: center top;
+}
+
 @media (max-width: 992px) {
+  .rural-section {
+    padding: 42px 0 64px;
+  }
+
+  .title {
+    font-size: clamp(2.1rem, 7vw, 2.6rem);
+  }
 
   .image-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
+    gap: 14px;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   }
 
-  .big {
-    height: 470px;
-    /* 👈 más grande */
-  }
-
+  .big,
   .small {
-    height: 360px;
-    /* 👈 más pequeña */
+    aspect-ratio: 4 / 3;
+    height: auto;
+  }
+}
+
+@media (max-width: 576px) {
+  .rural-section {
+    padding: 34px 0 52px;
   }
 
+  .title {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  .actions .btn {
+    flex: 1 1 150px;
+    white-space: nowrap;
+  }
+
+  .image-grid {
+    gap: 12px;
+    grid-template-columns: 1fr;
+  }
+
+  .big,
+  .small {
+    aspect-ratio: 16 / 10;
+    max-height: 260px;
+  }
 }
 </style>

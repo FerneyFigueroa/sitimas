@@ -1,7 +1,7 @@
 <template>
     
     
-    <section class="home-page">
+    <section class="home-page pt-0">
        
         <FacSectionPage />
         <BrandsPage />
