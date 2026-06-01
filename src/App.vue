@@ -18,33 +18,51 @@
       <i class="bi bi-whatsapp"></i>
     </a>
     <!-- Scroll Top -->
-    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
-        class="bi bi-arrow-up-short"></i></a>
+    <a
+      href="#"
+      id="scroll-top"
+      class="scroll-top d-flex align-items-center justify-content-center"
+      :class="{ active: showScrollTop }"
+      @click.prevent="scrollToTop"
+    >
+      <i class="bi bi-arrow-up-short"></i>
+    </a>
   </div>
 
 </template>
 
 <script lang="ts" setup>
 
-import { onMounted, ref } from 'vue'
-// import { initTemplate } from './assets/js/main.js'
+import { onMounted, onUnmounted, ref } from 'vue'
 
 import NavbarPage from './modules/landing/pages/NavbarPage.vue';
 import FooterPage from './modules/landing/pages/FooterPage.vue';
 
 
-
-
-
-onMounted(() => {
-  // initTemplate()
-})
 const numero = "573104038984"
 const mensaje = "Hola, quiero instalar internet"
 
 const urlWhatsApp = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`
 
+const showScrollTop = ref(false)
 const menuOpen = ref(false)
+
+const updateScrollTop = () => {
+  showScrollTop.value = window.scrollY > 100
+}
+
+const scrollToTop = () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+onMounted(() => {
+  updateScrollTop()
+  window.addEventListener('scroll', updateScrollTop, { passive: true })
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', updateScrollTop)
+})
 
 // Ajustado: abre/cierra el menu hamburguesa desde Vue.
 const toggleMenu = () => {
